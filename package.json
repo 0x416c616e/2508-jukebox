@@ -8,12 +8,13 @@
     "start": "node --env-file=.env server.js",
     "dev": "node --watch --env-file=.env server.js",
     "test": "vitest",
-    "db:schema": "psql -d jukebox -f db/schema.sql",
+    "db:schema": "psql -U postgres -f db/schema.sql",
     "db:seed": "node --env-file=.env db/seed.js",
     "db:reset": "npm run db:schema && npm run db:seed"
   },
   "dependencies": {
     "express": "^5.1.0",
+    "morgan": "^1.10.1",
     "pg": "^8.14.1"
   },
   "devDependencies": {
