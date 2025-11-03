@@ -6,8 +6,8 @@ import {
   createPlaylist,
   getPlaylistById,
   getPlaylists,
-} from "#db/queries/playlists_tracks";
-import { createPlaylistTrack } from "#db/queries/playlists";
+} from "#db/queries/playlists";
+import { createPlaylistTrack } from "#db/queries/playlists_tracks";
 import { getTracksByPlaylistId } from "#db/queries/tracks";
 
 router.get("/", async (req, res) => {
@@ -16,13 +16,11 @@ router.get("/", async (req, res) => {
 });
 
 router.post("/", async (req, res) => {
-  if (!req.body) return res.status(400).send("Request body needed.");
+  if (!req.body) return res.status(400).send("Request body is required.");
 
-  const { name, description } = req.body; //destructuring obj response
+  const { name, description } = req.body;
   if (!name || !description)
-    return res
-      .status(400)
-      .send("Request body requires all of the following: name, description");
+    return res.status(400).send("Request body requires: name, description");
 
   const playlist = await createPlaylist(name, description);
   res.status(201).send(playlist);
@@ -46,10 +44,10 @@ router.get("/:id/tracks", async (req, res) => {
 });
 
 router.post("/:id/tracks", async (req, res) => {
-  if (!req.body) return res.status(400).send("Request body needed.");
+  if (!req.body) return res.status(400).send("Request body is required.");
 
   const { trackId } = req.body;
-  if (!trackId) return res.status(400).send("Request body needs: trackId");
+  if (!trackId) return res.status(400).send("Request body requires: trackId");
 
   const playlistTrack = await createPlaylistTrack(req.playlist.id, trackId);
   res.status(201).send(playlistTrack);

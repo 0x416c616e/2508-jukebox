@@ -1,6 +1,7 @@
 import express from "express";
 const router = express.Router();
 export default router;
+
 import { getTracks, getTrackById } from "#db/queries/tracks";
 
 router.get("/", async (req, res) => {
